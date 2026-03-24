@@ -1,0 +1,192 @@
+[
+    {
+        "output": ["HDMI-A-1", "HDMI-A-2"],
+        "layer": "top", 
+        "height": 30, 
+        "spacing": 4, 
+        "margin-top": 10,
+        "margin-left": 10,
+        "margin-right": 10,
+
+        "modules-left": [
+            "hyprland/workspaces",
+            "hyprland/window",
+            "mpris"
+        ],
+        "modules-center": [
+            "clock"
+        ],
+        "modules-right": [
+            "pulseaudio",
+            "bluetooth",
+            "network",
+            "cpu",
+            "custom/power"
+        ],
+        "hyprland/workspaces": {
+            "format": "{icon}",
+            "on-click": "activate",
+            "on-scroll-up": "hyprctl dispatch workspace e+1",
+            "on-scroll-down": "hyprctl dispatch workspace e-1"
+        },
+        "hyprland/window": {
+            "format": "{}",
+            "max-length": 20,
+            "icon": true,
+            "on-click": "rofi -show drun"
+        },
+        "clock": {
+            "format": "{:%H:%M}",
+            "format-alt": "{:%A, %B %d, %Y (%R)}",
+            "tooltip-format": "<tt><small>{calendar}</small></tt>",
+            "locale": "de_DE.UTF-8",
+            "calendar": {
+                        "mode"          : "year",
+                        "mode-mon-col"  : 3,
+                        "weeks-pos"     : "right",
+                        "on-scroll"     : 1,
+                        "format": {
+                                "months":     "<span color='#ffead3'><b>{}</b></span>",
+                                "days":       "<span color='#ecc6d9'><b>{}</b></span>",
+                                "weeks":      "<span color='#99ffdd'><b>{}</b></span>",
+                                "weekdays":   "<span color='#ffcc66'><b>{}</b></span>",
+                                "today":      "<span color='#ff6699'><b><u>{}</u></b></span>"
+                                }
+                        },
+            "actions":  {
+                        "on-click-right": "mode",
+                        "on-scroll-up": "shift_up",
+                        "on-scroll-down": "shift_down"
+                        }
+        },
+        "cpu": {
+            "interval": 10,
+            "format": "{usage}% ",
+            "tooltip": false
+        },
+        "network": {
+            "interval": 60,
+            "format-wifi": "{essid} ({signalStrength}%) ",
+            "format-ethernet": " {bandwidthUpBytes} /  {bandwidthDownBytes}",
+            "format-disconnected": "⚠",
+            "on-click": "nm-connection-editor",
+            "tooltip-format": "{ipaddr}"
+        },
+        "pulseaudio": {
+            "format": "{volume}% {icon} {format_source}",
+            "format-bluetooth": " {volume}% {icon} {format_source}",
+            "format-bluetooth-muted": " {icon}  {format_source}",
+            "format-muted": "MUTED",
+            "format-source": "{volume}% ",
+            "format-source-muted": "",
+            "format-icons": {
+                "headphone": "",
+                "default": ["", "", ""]
+            },
+            "on-click": "pavucontrol"
+        },
+        "custom/power": {
+            "format": " ⏻ ",
+            "tooltip": "Power options",
+            "on-click": "~/.config/waybar/power_menu.sh"
+        },
+        "mpris": {
+            "format": "DEFAULT: {player_icon} {dynamic}",
+            "format-playing": "PLAYING: {status_icon} <i>{dynamic}</i>",
+            "format-paused": "PAUSED: {status_icon} <i>{dynamic}</i>",
+            "dynamic-len": 40,
+            "player-icons": {
+                "default": "▶",
+                "mpv": "🎵"
+            },
+            "status-icons": {
+                "paused": "⏸",
+                "playing": "▶"
+            }
+        },
+        "bluetooth": {
+            "format": "",
+            "format-connected": " {device_alias} - {device_battery_percentage}%",
+            "on-click": "blueman-manager"
+        }
+    },
+    {
+        "output": ["DP-2"],
+        "layer": "top",
+        "height": 30,
+        "spacing": 4,
+        "margin-top": 10,
+        "margin-left": 10,
+        "margin-right": 10,
+
+        "modules-left": [
+            "hyprland/workspaces",
+            "hyprland/window"
+        ],
+        "modules-center": [
+            "clock"
+        ],
+        "modules-right": [
+            "pulseaudio",
+            "custom/power"
+        ],
+
+        "hyprland/workspaces": {
+            "format": "{icon}",
+            "on-click": "activate",
+            "on-scroll-up": "hyprctl dispatch workspace e+1",
+            "on-scroll-down": "hyprctl dispatch workspace e-1"
+        },
+
+        "hyprland/window": {
+            "format": "{}",
+            "max-length": 40,
+            "icon": true,
+            "on-click": "rofi -show drun"
+        },
+
+        "clock": {
+            "format": "{:%H:%M}",
+            "format-alt": "{:%A, %B %d, %Y (%R)}",
+            "tooltip-format": "<tt><small>{calendar}</small></tt>",
+            "calendar": {
+                        "mode"          : "year",
+                        "mode-mon-col"  : 3,
+                        "weeks-pos"     : "right",
+                        "on-scroll"     : 1,
+                        "format": {
+                                "months":     "<span color='#ffead3'><b>{}</b></span>",
+                                "days":       "<span color='#ecc6d9'><b>{}</b></span>",
+                                "weeks":      "<span color='#99ffdd'><b>W{}</b></span>",
+                                "weekdays":   "<span color='#ffcc66'><b>{}</b></span>",
+                                "today":      "<span color='#ff6699'><b><u>{}</u></b></span>"
+                                }
+                        },
+            "actions":  {
+                        "on-click-right": "mode",
+                        "on-scroll-up": "shift_up",
+                        "on-scroll-down": "shift_down"
+                        }
+        },
+
+        "network": {
+            "format-wifi": "",
+            "format-ethernet": "󰈀",
+            "format-disconnected": "⚠",
+            "tooltip-format": "{essid} {ipaddr}"
+        },
+
+        "pulseaudio": {
+            "format": "{volume}% {icon}",
+            "format-icons": {
+                "default": ["", "", ""]
+            },
+            "on-click": "pavucontrol"
+        },
+
+        "custom/power": {
+            "format": " ⏻ ",
+            "on-click": "~/.config/waybar/power_menu.sh"
+        }
+    }
+]

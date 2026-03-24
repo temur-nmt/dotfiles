@@ -1,0 +1,176 @@
+* {
+    font-family: "JetBrainsMono Nerd Font Propo";
+    font-weight: 700;
+    font-size: 14px;
+}
+
+window#waybar {
+    background: transparent;
+    color: #ffffff;
+}
+
+#window {
+    background-color: white;
+    color: black;
+    border-radius: 10px;
+    padding: 0 10px;
+}
+
+window#waybar.empty #window {
+    background-color: transparent;
+    color: transparent;
+    padding: 0;
+}
+
+#mpris.playing {
+    background-color: #66cc99;
+    border-radius: 10px;
+    padding: 0 10px;
+}
+
+#mpris.paused {
+    background-color: #A50104;
+    border-radius: 10px;
+    padding: 0 10px;
+}
+
+/* you can set a style on hover for any module like this */
+#pulseaudio:hover {
+    background-color: #f5e0dc;
+}
+
+#workspaces {
+    transition: all 250ms ease-in-out;
+}
+
+#workspaces button {
+    transition: all 250ms ease-in-out;
+    padding: 0 5px;
+    margin: 0px 4px 0px 4px;
+    background-color: black;
+    color: #ffffff;
+    border-radius: 16px;
+}
+
+#workspaces button.active {
+    min-width: 50px;
+    border-radius: 10px;
+    background-color: white;
+    color: black;
+}
+
+#workspaces button:hover {
+    opacity: 0.4;
+}
+
+#mode {
+    background-color: #64727D;
+    box-shadow: inset 0 -3px #ffffff;
+}
+
+#workspaces {
+    margin: 0 4px;
+}
+
+#custom-power {
+    background-color: black;
+    border-radius: 16px;
+    color: white;
+}
+
+#custom-power:hover {
+    background-color: #d20f39;
+}
+
+#clock, #network, #custom-power, #bluetooth, #pulseaudio, #window, #cpu {
+    margin: 0 5px;
+}
+
+#network, #custom-power, #bluetooth {
+    margin: 0 5px;
+}
+
+#window, #mpris {
+    margin: 0 10px;
+} 
+
+#bluetooth {
+    border-radius: 10px;
+    padding: 0 10px 0 10px;
+}
+
+#bluetooth.disabled {
+    background-color: #A50104;
+}
+
+#bluetooth.on {
+    background-color: #2980b9;
+}
+
+#bluetooth.connected {
+    background-color: #66cc99;
+}
+
+#clock {
+    background-color: black;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 0 10px 0 10px;
+    min-width: 100px;
+}
+
+label:focus {
+    background-color: #000000;
+}
+
+#cpu {
+    background-color: #a6d189;
+    border-radius: 10px;
+    padding: 0 10px 0 10px;
+    color: #000000;
+}
+
+#network {
+    background-color: #2980b9;
+    padding: 0 10px 0 10px;
+    border-radius: 10px;
+}
+
+#network.disconnected {
+    background-color: #f53c3c;
+}
+
+#pulseaudio {
+    background-color: #f9e2af;
+    border-radius: 10px;
+    padding: 5px 5px;
+    color: #000000;
+}
+
+#pulseaudio.muted {
+    background-color: #ea999c;
+    color: #2a5c45;
+}
+
+#wireplumber {
+    background-color: #fff0f5;
+    color: #000000;
+}
+
+#wireplumber.muted {
+    background-color: #f53c3c;
+}
+
+#custom-media {
+    background-color: #66cc99;
+    color: #2a5c45;
+    min-width: 100px;
+}
+
+#custom-media.custom-spotify {
+    background-color: #66cc99;
+}
+
+#custom-media.custom-vlc {
+    background-color: #ffa000;
+}
